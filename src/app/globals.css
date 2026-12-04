@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-jost);
+  --color-night: var(--night);
+  --color-lilac: var(--lilac);
+  --color-silver: var(--silver);
+  --color-ivory: var(--ivory);
+  --color-turquoise: var(--turquoise);
+  /* anciens noms, gardés pour compatibilité */
+  --color-brand: var(--lilac);
+  --color-accent: var(--turquoise);
+}
+
+html { background: var(--night); color-scheme: dark; scroll-behavior: smooth; }
+body { color: var(--ivory); }
+::selection { background: var(--lilac); color: var(--night); }
+:focus-visible { outline: 2px solid var(--turquoise); outline-offset: 3px; }
+
+/* Panneau verre nacré */
+.glass {
+  background: linear-gradient(160deg, rgb(215 216 226 / 0.08), rgb(183 161 232 / 0.03));
+  border: 1px solid rgb(215 216 226 / 0.14);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.glass-hover { transition: border-color .5s, box-shadow .5s, transform .5s; }
+.glass-hover:hover { border-color: rgb(183 161 232 / .45); box-shadow: 0 20px 60px -25px rgb(183 161 232 / .55); transform: translateY(-4px); }
+
+/* Surface nacrée (cartes produits) */
+.pearl {
+  background: radial-gradient(120% 90% at 30% 10%, #ffffff 0%, var(--ivory) 45%, #e4e1ea 100%);
+  color: var(--night);
+}
+
+/* Boutons */
+.btn-neon {
+  background: linear-gradient(120deg, var(--lilac), #cdbdf1 50%, var(--turquoise));
+  background-size: 200% 100%; background-position: 0 0;
+  color: var(--night); font-weight: 600; letter-spacing: .02em;
+  box-shadow: 0 10px 30px -12px var(--lilac);
+  transition: background-position .8s, box-shadow .5s, transform .5s;
+}
+.btn-neon:hover { background-position: 100% 0; box-shadow: 0 14px 40px -10px var(--turquoise); transform: translateY(-1px); }
+.btn-neon:disabled { background: #2b3050; color: #8a8fa8; box-shadow: none; transform: none; }
+.btn-ghost { border: 1px solid rgb(215 216 226 / .35); color: var(--ivory); transition: background .4s, border-color .4s; }
+.btn-ghost:hover { background: rgb(215 216 226 / .08); border-color: var(--silver); }
+
+.text-glow { text-shadow: 0 0 24px rgb(183 161 232 / .55); }
+.title-gradient {
+  background: linear-gradient(100deg, var(--ivory) 0%, var(--silver) 40%, var(--lilac) 75%, var(--turquoise) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.kicker { font-family: var(--font-jost); font-size: .72rem; letter-spacing: .35em; text-transform: uppercase; color: var(--turquoise); }
+
+/* Animations lentes et discrètes */
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+@keyframes spin-slow { to { transform: rotate(360deg) } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
+@keyframes moonrise { from { opacity: 0; transform: translateY(40px) scale(.96) } to { opacity: 1; transform: none } }
+@keyframes lab-light { 0% { opacity: 0 } 100% { opacity: 1 } }
+@keyframes glint { 0%,100% { opacity: .2 } 50% { opacity: 1 } }
+.animate-float { animation: float 7s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 60s linear infinite; }
+.animate-fade-up { animation: fade-up 1.2s cubic-bezier(.2,.7,.2,1) both; }
+.animate-moonrise { animation: moonrise 2.4s cubic-bezier(.2,.7,.2,1) both; }
+.animate-lab-light { animation: lab-light 2s ease-out .9s both; }
+.animate-glint { animation: glint 4s ease-in-out infinite; }
+.delay-1 { animation-delay: .3s } .delay-2 { animation-delay: .6s } .delay-3 { animation-delay: .9s } .delay-4 { animation-delay: 1.4s }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Arrivée de la planète après la commande */
+@keyframes planet-in {
+  0% { transform: translate(40%, 60%) scale(.15) rotate(-25deg); opacity: 0; filter: blur(8px) saturate(1.6); }
+  35% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(0); opacity: 1; filter: none; }
+}
+@keyframes planet-spin { 0% { transform: rotate(0) } 50% { transform: rotate(3deg) scale(1.015) } 100% { transform: rotate(0) } }
+@keyframes pulse-glow { 0%,100% { opacity: .7 } 50% { opacity: 1 } }
+@keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.4) } 50% { opacity: 1; transform: scale(1.4) } }
+@keyframes soft-fade { from { opacity: 0; filter: blur(10px); transform: translateY(8px) } to { opacity: 1; filter: blur(0); transform: none } }
+/* Orion se penche légèrement et tend la fiole vers vous */
+@keyframes offer-vial { 0% { transform: none } 55% { transform: translateX(-3%) translateY(-1.5%) scale(1.06) rotate(-1.5deg) } 100% { transform: translateX(-2%) translateY(-1%) scale(1.05) rotate(-1deg) } }
+
+/* Décor vidéo : cadrage sur mobile */
+.bg-media { object-position: var(--focus-m, 50%) center; }
+/* sur ordinateur, on garde toujours le haut de l'image : la tête du docteur n'est jamais coupée */
+@media (min-width: 768px) { .bg-media { object-position: center top; } }
+
+/* Changement de page : le contenu s'efface en flou pendant que le docteur se déplace,
+   puis la nouvelle page apparaît en douceur, élément par élément.
+   (« backwards » et pas « both » : une fois finie, l'animation ne doit plus rien
+   toucher, sinon les éléments fixes, comme la phrase finale, seraient mal placés) */
+.page-leave { animation: page-leave .45s cubic-bezier(.4,0,.6,1) both; pointer-events: none; }
+.page-enter { animation: page-enter .9s cubic-bezier(.2,.7,.2,1) .35s backwards; }
+.page-enter > * > * { animation: page-enter-item .9s cubic-bezier(.2,.7,.2,1) backwards; }
+.page-enter > * > :nth-child(1) { animation-delay: .4s } .page-enter > * > :nth-child(2) { animation-delay: .52s }
+.page-enter > * > :nth-child(3) { animation-delay: .64s } .page-enter > * > :nth-child(n+4) { animation-delay: .76s }
+@keyframes page-leave { to { opacity: 0; filter: blur(12px); transform: translateY(-14px) scale(.985) } }
+@keyframes page-enter { from { opacity: 0; filter: blur(10px) } to { opacity: 1; filter: none } }
+@keyframes page-enter-item { from { opacity: 0; transform: translateY(22px) } to { opacity: 1; transform: none } }
+/* le décor commence sous l'en-tête (--header-h, mesurée dans Header.tsx) pour que l'en-tête
+   ne cache pas la tête du docteur ; quand l'en-tête disparaît (panier, fin), il remonte */
+.bg-stage { transition: transform .9s cubic-bezier(.45,.05,.2,1), top .9s cubic-bezier(.45,.05,.2,1); }
+@media (min-width: 768px) { .bg-stage.cart-open { transform: translateX(-14rem); } }
+/* Sur mobile, panier ouvert : la vidéo est recadrée et zoomée pour que la potion
+   soit bien au centre, entre le produit et le sous-total.
+   Réglages : 56.5% = position gauche/droite, -9% = remonte l'image, 1.25 = zoom. */
+@media (max-width: 767px) {
+  .bg-stage .bg-media { transition: object-position .9s cubic-bezier(.45,.05,.2,1); }
+  .bg-stage.cart-open { transform-origin: 50% 59%; transform: translateY(-9%) scale(1.25); }
+  .bg-stage.cart-open .bg-media { object-position: 56.5% center; }
+}
