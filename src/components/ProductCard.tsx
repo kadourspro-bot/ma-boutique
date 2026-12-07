@@ -23,7 +23,7 @@ export default function ProductCard({ p }: { p: Product }) {
         <span className="font-display text-lg text-silver">{formatPrice(p.price)}</span>
         <button disabled={out} onClick={() => add(p.slug)} className="btn-neon rounded-full px-5 py-2 text-sm">{out ? "Épuisé" : "Ajouter"}</button>
       </div>
-      {!out && p.stock <= 5 && <p className="mt-1 px-1 text-xs text-lilac">Plus que {p.stock} en stock</p>}
+      {!out && p.stock !== null && p.stock <= 5 && <p className="mt-1 px-1 text-xs text-lilac">Plus que {p.stock} en stock</p>}
     </article>
   );
 }

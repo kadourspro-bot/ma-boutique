@@ -47,7 +47,7 @@ export default function CartDrawer() {
         {lines.length > 0 && (
           <div className="p-4 border-t border-white/10 space-y-2">
             <div className="flex justify-between text-sm text-white/70"><span>Sous-total</span><span>{formatPrice(subtotal)}</span></div>
-            <div className="flex justify-between text-sm text-white/70"><span>Livraison</span><span>{shipping === 0 ? "Offerte" : formatPrice(shipping)}</span></div>
+            <div className="flex justify-between text-sm text-white/70"><span>Livraison (Point Relais)</span><span>{shipping === 0 ? "Offerte" : formatPrice(shipping)}</span></div>
             <div className="flex justify-between font-display font-semibold text-lg"><span>Total</span><span className="text-lilac">{formatPrice(total)}</span></div>
             <Link href="/commande" onClick={() => setOpen(false)} className="btn-neon block text-center rounded-full py-3.5">
               Commander en 1 minute →

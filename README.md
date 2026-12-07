@@ -15,6 +15,6 @@ Tout est expliqué pas à pas dans [MODIFIER.md](MODIFIER.md). En bref : les ré
 ## À faire
 
 - Remplacer les produits et la marque d'exemple
-- Brancher le paiement
+- Brancher le paiement : fait avec myPOS, voir [PAIEMENT-MYPOS.md](PAIEMENT-MYPOS.md)
 - Rédiger mentions légales et CGV (`src/app/mentions-legales/page.tsx`)
 - Mettre en ligne sur Vercel

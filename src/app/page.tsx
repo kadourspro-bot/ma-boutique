@@ -22,7 +22,7 @@ export default function Home() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="kicker">La collection</p>
-            <h2 className="mt-3 font-display text-3xl font-light sm:text-4xl">{products.length > 1 ? "Une collection, une même orbite." : "Un produit, une nouvelle orbite."}</h2>
+            <h2 className="mt-3 font-display text-3xl font-light sm:text-4xl">{products.length > 1 ? "Une collection, une même orbite." : "Un sérum, une nouvelle orbite."}</h2>
           </div>
           <Link href="/boutique" className="text-sm text-turquoise hover:underline">Tout voir →</Link>
         </div>
