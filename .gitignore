@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# commandes enregistrées en local
+/.data/
+
+# modèle des variables d'environnement (sans secrets)
+!.env.example

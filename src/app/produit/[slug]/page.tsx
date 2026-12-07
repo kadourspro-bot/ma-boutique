@@ -18,7 +18,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const related = products.filter((x) => x.slug !== p.slug).slice(0, 3);
   const jsonLd = {
     "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.short, image: p.image, brand: { "@type": "Brand", name: site.name },
-    offers: { "@type": "Offer", priceCurrency: "EUR", price: (p.price / 100).toFixed(2), availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" },
+    offers: { "@type": "Offer", priceCurrency: "EUR", price: (p.price / 100).toFixed(2), availability: p.stock === 0 ? "https://schema.org/OutOfStock" : "https://schema.org/InStock" },
   };
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 pb-32 sm:pb-10">
@@ -36,12 +36,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <ul className="mt-6 space-y-2">
             {p.benefits.map((b) => <li key={b} className="flex gap-3 text-ivory/85"><span style={{ color: p.accent }}>✦</span>{b}</li>)}
           </ul>
-          <p className={`mt-6 text-sm ${p.stock > 0 ? "text-turquoise" : "text-red-300"}`}>{p.stock > 0 ? "● En stock · expédié sous 24 h" : "● Épuisé"}</p>
+          <p className={`mt-6 text-sm ${p.stock === 0 ? "text-red-300" : "text-turquoise"}`}>{p.stock === 0 ? "● Épuisé" : p.stock === null ? "● Disponible" : "● En stock · expédié sous 24 h"}</p>
           <AddToCart slug={p.slug} price={p.price} disabled={p.stock === 0} />
+          {p.warning && <p className="mt-4 rounded-xl border border-amber-300/30 bg-amber-200/10 p-3 text-sm text-amber-100">{p.warning}</p>}
           <div className="glass mt-8 divide-y divide-silver/10 rounded-2xl">
             <details className="group p-4" open><summary className="flex cursor-pointer list-none justify-between font-medium">Description<span className="text-lilac group-open:rotate-45 transition-transform">+</span></summary><p className="mt-3 text-ivory/70">{p.description}</p></details>
             <details className="group p-4"><summary className="flex cursor-pointer list-none justify-between font-medium">Le rituel<span className="text-lilac group-open:rotate-45 transition-transform">+</span></summary><p className="mt-3 text-ivory/70">{p.ritual}</p></details>
-            <details className="group p-4"><summary className="flex cursor-pointer list-none justify-between font-medium">Ingrédients<span className="text-lilac group-open:rotate-45 transition-transform">+</span></summary><p className="mt-3 text-sm text-ivory/60">{p.ingredients}</p></details>
+            <details className="group p-4"><summary className="flex cursor-pointer list-none justify-between font-medium">Composition communiquée<span className="text-lilac group-open:rotate-45 transition-transform">+</span></summary><p className="mt-3 text-sm text-ivory/60">{p.ingredients}</p></details>
           </div>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ivory/55">{site.reassurance.map((r) => <li key={r}>✦ {r}</li>)}</ul>
         </div>
